@@ -1,0 +1,40 @@
+import { brl } from '../lib/util';
+
+const nomeMes = (m) => {
+  const [y, mm] = m.split('-').map(Number);
+  return new Date(y, mm - 1, 1).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+};
+
+export default function Grafico({ serie }) {
+  const max = Math.max(1, ...serie.flatMap((s) => [s.entradas, s.saidas]));
+  const H = 130, base = 146, larg = 60;
+  const alt = (v) => (v / max) * H;
+  const atual = serie[serie.length - 1];
+
+  return (
+    <section className="grafico">
+      <div className="secao-topo">
+        <h2>Entradas e saídas</h2>
+        <span className="legenda"><i className="l-ent" />Entradas<i className="l-sai" />Saídas</span>
+      </div>
+      <p className="ajuda">Últimos 6 meses. Saídas são todas as contas do mês, pagas ou não.</p>
+      <svg viewBox="0 0 360 168" role="img" aria-label={`Neste mês: entradas ${brl(atual.entradas)} e saídas ${brl(atual.saidas)}`}>
+        <line x1="0" x2="360" y1={base} y2={base} className="eixo-linha" />
+        {serie.map((s, i) => {
+          const x = i * larg + 8;
+          return (
+            <g key={s.mes} opacity={i === serie.length - 1 ? 1 : 0.6}>
+              <rect x={x} y={base - alt(s.entradas)} width="20" height={alt(s.entradas)} rx="3" className="g-ent">
+                <title>{`Entradas: ${brl(s.entradas)}`}</title>
+              </rect>
+              <rect x={x + 24} y={base - alt(s.saidas)} width="20" height={alt(s.saidas)} rx="3" className="g-sai">
+                <title>{`Saídas: ${brl(s.saidas)}`}</title>
+              </rect>
+              <text x={x + 22} y={base + 16} textAnchor="middle" className="eixo">{nomeMes(s.mes)}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </section>
+  );
+}

@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import Grafico from '../components/Grafico';
 import Resumo from '../components/Resumo';
 import Secao from '../components/Secao';
 import { useFinanceiro } from '../lib/useFinanceiro';
@@ -40,6 +41,8 @@ export default function Home() {
       </header>
 
       <Resumo t={f.t} />
+
+      <Grafico serie={f.serie} />
 
       <Secao
         titulo="Entradas do mês"
