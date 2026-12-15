@@ -96,3 +96,27 @@ input::placeholder { color: var(--suave); }
 .modal-botoes .perigo { background: var(--verm); border-color: var(--verm); color: #1a0a0d; font-weight: 600; }
 
 @media (max-width: 400px) { .alto, .colunas { grid-template-columns: 1fr; } }
+
+/* ---- terceira leva ---- */
+.sub { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; color: var(--suave); font-size: 0.85rem; margin-top: -4px; padding-left: 32px; }
+.sub label { display: flex; align-items: center; gap: 6px; }
+.dia { width: 54px; border: 1px solid var(--linha); background: var(--campo); border-radius: 8px; padding: 2px 6px; text-align: center; }
+.nome { border: 1px solid var(--linha); background: var(--campo); border-radius: 10px; padding: 8px 10px; min-width: 0; width: 100%; }
+.suave { color: var(--suave); }
+.campo select { border: 1px solid var(--linha); border-radius: 10px; background: var(--campo); padding: 8px 10px; width: 100%; }
+.form.tres { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+.objetivo { border-top: 1px solid var(--linha); padding: 12px 0; }
+.objetivo .barra { margin-top: 6px; }
+.cartao { margin-top: 20px; padding-top: 16px; border-top: 1px solid #ffffff22; }
+.cartao dd { font-size: 1.15rem; }
+.nota { display: block; color: #b4b7e6; font-size: 0.8rem; }
+.rolagem { overflow-x: auto; }
+.grafico svg { min-width: 640px; }
+.pct { fill: var(--tinta); font-size: 9px; }
+.alertas h2 { margin-bottom: 8px; }
+.alertas li { display: flex; gap: 10px; border: 0; padding: 6px 0; align-items: flex-start; }
+.icone { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: #0a0b1f; }
+.bom .icone { background: var(--verde); }
+.ruim .icone { background: var(--verm); }
+.sync button { border: 1px solid var(--linha); background: #ffffff0f; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+.sync .form button { border: 0; background: var(--violeta); color: #fff; font-weight: 600; }

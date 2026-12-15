@@ -1,0 +1,65 @@
+'use client';
+import { useState } from 'react';
+import CampoValor, { ValorSalvo } from './CampoValor';
+import { mostra, num } from '../lib/util';
+
+function Banco({ b, oculto, onEdita, onRemove }) {
+  const [nome, setNome] = useState(b.nome);
+  return (
+    <li>
+      <input className="nome" value={nome} onChange={(e) => setNome(e.target.value)} onBlur={() => nome !== b.nome && onEdita(b.id, { nome })} aria-label="Nome do banco" />
+      <ValorSalvo className="valor" valor={b.valor} oculto={oculto} onSave={(valor) => onEdita(b.id, { valor })} aria-label={`Saldo em ${b.nome}`} />
+      <button className="x" onClick={() => onRemove(b.id)} aria-label={`Apagar ${b.nome}`}>×</button>
+    </li>
+  );
+}
+
+export default function Carteira({ t, bancos, oculto, onAdd, onEdita, onRemove, onDiversao }) {
+  const [nome, setNome] = useState('');
+  const [valor, setValor] = useState(0);
+  const soma = bancos.reduce((s, b) => s + b.valor, 0);
+  const resto = t.tenho - soma;
+  const pct = t.sal ? (t.diversao / t.sal) * 100 : 0;
+
+  const envia = (e) => {
+    e.preventDefault();
+    if (!nome.trim()) return;
+    onAdd({ nome: nome.trim(), valor });
+    setNome(''); setValor(0);
+  };
+
+  return (
+    <>
+      <section className="secao">
+        <div className="secao-topo"><h2>Tenho agora por banco</h2><strong>{mostra(soma, oculto)}</strong></div>
+        <p className="ajuda">Digite o nome do banco e quanto tem em cada um. O que sobrar do "Tenho agora" aparece como "Sem banco definido".</p>
+        <ul>
+          {bancos.map((b) => <Banco key={b.id} b={b} oculto={oculto} onEdita={onEdita} onRemove={onRemove} />)}
+          <li>
+            <span className="suave">Sem banco definido</span>
+            <span className={`valor oculto ${resto < 0 && !oculto ? 'neg' : ''}`}>{mostra(resto, oculto)}</span>
+            <span />
+          </li>
+        </ul>
+        <form className="form" onSubmit={envia}>
+          <label className="campo"><span>Banco</span><input value={nome} onChange={(e) => setNome(e.target.value)} /></label>
+          <label className="campo"><span>Quanto tenho</span><CampoValor valor={valor} onChange={setValor} /></label>
+          <button type="submit">Adicionar banco</button>
+        </form>
+      </section>
+
+      <section className="secao">
+        <div className="secao-topo"><h2>Dinheiro (Diversão)</h2><strong>{mostra(t.diversao, oculto)}</strong></div>
+        <p className="ajuda">Esse valor sai direto do "Tenho agora", deste mês em diante. Mude a porcentagem do salário ou o valor.</p>
+        <div className="form">
+          <label className="campo">
+            <span>% do salário</span>
+            <input inputMode="decimal" key={pct.toFixed(2)} defaultValue={pct.toFixed(1).replace('.', ',')}
+              onBlur={(e) => { const p = num(e.target.value); if (Math.abs(p - pct) > 0.05) onDiversao(Math.round(t.sal * p) / 100); }} />
+          </label>
+          <label className="campo"><span>Valor</span><ValorSalvo valor={t.diversao} oculto={oculto} onSave={onDiversao} /></label>
+        </div>
+      </section>
+    </>
+  );
+}

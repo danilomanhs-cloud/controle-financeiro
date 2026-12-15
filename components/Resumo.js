@@ -30,15 +30,24 @@ export default function Resumo({ t, oculto, onToggle }) {
         </button>
       </div>
       <p className="frase">{frase}</p>
-      <div className="barra" role="img" aria-label={oculto ? 'Barra de contas pagas e a pagar' : `Pago ${m(t.pago)}, falta pagar ${m(t.falta)}, entradas ${m(t.entradas)}`}>
+      <div className="barra" role="img" aria-label="Barra de contas pagas e a pagar">
         <i className="b-pago" style={{ width: pct(t.pago) }} />
         <i className="b-falta" style={{ width: pct(t.falta) }} />
       </div>
       <dl>
         <div><dt className="d-falta">Falta pagar</dt><dd>{m(t.falta)}</dd></div>
         <div><dt className="d-pago">Já paguei</dt><dd>{m(t.pago)}</dd></div>
-        <div><dt>Sobra no fim do mês</dt><dd className={t.sobra < 0 && !oculto ? 'neg' : ''}>{m(t.sobra)}</dd></div>
+        <div>
+          <dt>Sobra no fim do mês</dt>
+          <dd className={t.sobra < 0 && !oculto ? 'neg' : ''}>{m(t.sobra)}</dd>
+          {t.anterior !== 0 && <small className="nota">Inclui {m(t.anterior)} dos meses anteriores</small>}
+        </div>
       </dl>
+      <div className="cartao">
+        <dt>Cartões de crédito</dt>
+        <dd>{m(t.cartao)}</dd>
+        <small className="nota">Soma das saídas no cartão em "Outras saídas do mês"</small>
+      </div>
     </section>
   );
 }
