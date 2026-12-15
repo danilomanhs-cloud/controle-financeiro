@@ -29,6 +29,7 @@ export default function Resumo({ t, oculto, onToggle }) {
           <Olho fechado={oculto} />
         </button>
       </div>
+      {t.anteriorTenho !== 0 && <small className="nota">Inclui {m(t.anteriorTenho)} dos meses anteriores</small>}
       <p className="frase">{frase}</p>
       <div className="barra" role="img" aria-label="Barra de contas pagas e a pagar">
         <i className="b-pago" style={{ width: pct(t.pago) }} />
