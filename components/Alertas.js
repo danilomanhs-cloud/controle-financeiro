@@ -3,7 +3,7 @@ import { difMes, mesAtual, mesNome, mostra, mudaMes } from '../lib/util';
 export default function Alertas({ t, serie, objetivos, contas, mes, oculto }) {
   const m = (n) => mostra(n, oculto);
   const bons = [], ruins = [];
-  const saidas = t.contas + t.cartao;
+  const saidas = t.contas;
   const ant = serie[serie.length - 2], at = serie[serie.length - 1];
 
   if (t.entradas > 0 || saidas > 0) {

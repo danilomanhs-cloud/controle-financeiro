@@ -94,7 +94,7 @@ export default function Home() {
           })}
           {sec('variaveis', f.variaveis, {
             titulo: 'Outras saídas do mês',
-            ajuda: 'Gastos que não se repetem. No cartão, entram na fatura; em dinheiro/Pix, descontam do "Tenho agora".',
+            ajuda: 'Gastos que não se repetem. No cartão, entram na fatura e você marca quando pagar; em dinheiro/Pix, descontam do "Tenho agora" na hora.',
             feito: 'Pago', pendente: 'A pagar', rotuloDia: 'Dia', rotuloMes: 'Mês da saída', comForma: true,
           })}
         </div>
