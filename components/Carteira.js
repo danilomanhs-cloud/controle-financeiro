@@ -18,7 +18,7 @@ export default function Carteira({ t, bancos, oculto, onAdd, onEdita, onRemove, 
   const [nome, setNome] = useState('');
   const [valor, setValor] = useState(0);
   const soma = bancos.reduce((s, b) => s + b.valor, 0);
-  const resto = Math.round((t.tenho - soma) * 100) / 100;
+  const resto = Math.round((t.tenhoBancos - soma) * 100) / 100;
   const [destino, setDestino] = useState('');
   const [novoNome, setNovoNome] = useState('');
   const pct = t.sal ? (t.diversao / t.sal) * 100 : 0;
@@ -47,7 +47,7 @@ export default function Carteira({ t, bancos, oculto, onAdd, onEdita, onRemove, 
     <>
       <section className="secao">
         <div className="secao-topo"><h2>Tenho agora por banco</h2><strong>{mostra(soma, oculto)}</strong></div>
-        <p className="ajuda">Digite o nome do banco e quanto tem em cada um. Se sobrar valor do "Tenho agora" sem banco, aparece uma linha "Sem banco definido", que você pode editar, colocar em um banco ou excluir.</p>
+        <p className="ajuda">Digite o nome do banco e quanto tem em cada um. Aqui entra só o dinheiro que entrou e saiu das contas; o valor da Diversão não é descontado daqui. Se sobrar valor do "Tenho agora" sem banco, aparece uma linha "Sem banco definido", que você pode editar, colocar em um banco ou excluir.</p>
         <ul>
           {bancos.map((b) => <Banco key={b.id} b={b} oculto={oculto} onEdita={onEdita} onRemove={onRemove} />)}
           {resto !== 0 && (
