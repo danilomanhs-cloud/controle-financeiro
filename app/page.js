@@ -102,7 +102,7 @@ export default function Home() {
         <div className="colunas">
           <Carteira
             t={f.t} bancos={f.d.bancos} oculto={oculto}
-            onAdd={f.bancosAc.add} onEdita={f.bancosAc.edita} onRemove={f.bancosAc.remove} onDiversao={f.setDiversao}
+            onAdd={f.bancosAc.add} onEdita={f.bancosAc.edita} onRemove={f.bancosAc.remove} onDiversao={f.setDiversao} onAjusta={f.ajustaTenho} onZeraAjuste={f.zeraAjuste}
           />
           <Objetivos
             objetivos={f.d.objetivos} mes={mes} sal={f.t.sal} oculto={oculto}
@@ -112,7 +112,7 @@ export default function Home() {
 
         <div className="colunas">
           <Alertas t={f.t} serie={f.serie} objetivos={f.d.objetivos} contas={f.contas} mes={mes} oculto={oculto} />
-          <Sync codigo={f.codigo} sync={f.sync} onAtiva={f.ativaCodigo} />
+          <Sync codigo={f.codigo} sync={f.sync} onAtiva={f.ativaCodigo} onRetry={f.tentaDeNovo} />
         </div>
 
         <footer className="rodape">

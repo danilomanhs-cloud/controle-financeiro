@@ -120,3 +120,7 @@ input::placeholder { color: var(--suave); }
 .ruim .icone { background: var(--verm); }
 .sync button { border: 1px solid var(--linha); background: #ffffff0f; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
 .sync .form button { border: 0; background: var(--violeta); color: #fff; font-weight: 600; }
+
+.sync .form button.sec { background: #ffffff0f; border: 1px solid var(--linha); font-weight: 400; }
+.mover { margin: 12px 0 4px; }
+.link { background: none; border: 0; color: var(--violeta); text-decoration: underline; cursor: pointer; padding: 0; }
