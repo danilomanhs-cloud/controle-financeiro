@@ -47,16 +47,18 @@ export default function Carteira({ t, bancos, oculto, onAdd, onEdita, onRemove, 
     <>
       <section className="secao">
         <div className="secao-topo"><h2>Tenho agora por banco</h2><strong>{mostra(soma, oculto)}</strong></div>
-        <p className="ajuda">Digite o nome do banco e quanto tem em cada um. O que sobrar do "Tenho agora" aparece como "Sem banco definido". Você pode editar esse valor, colocar em um banco ou excluir.</p>
+        <p className="ajuda">Digite o nome do banco e quanto tem em cada um. Se sobrar valor do "Tenho agora" sem banco, aparece uma linha "Sem banco definido", que você pode editar, colocar em um banco ou excluir.</p>
         <ul>
           {bancos.map((b) => <Banco key={b.id} b={b} oculto={oculto} onEdita={onEdita} onRemove={onRemove} />)}
-          <li>
-            <span className="suave">Sem banco definido</span>
-            {resto === 0 || oculto
-              ? <span className={`valor oculto ${resto < 0 && !oculto ? 'neg' : ''}`}>{mostra(resto, oculto)}</span>
-              : <ValorSalvo className={`valor ${resto < 0 ? 'neg' : ''}`} valor={resto} oculto={oculto} onSave={edita} aria-label="Valor sem banco definido" />}
-            {resto !== 0 && !oculto ? <button className="x" onClick={apaga} aria-label="Excluir valor sem banco definido">×</button> : <span />}
-          </li>
+          {resto !== 0 && (
+            <li>
+              <span className="suave">Sem banco definido</span>
+              {oculto
+                ? <span className="valor oculto">{mostra(resto, oculto)}</span>
+                : <ValorSalvo className={`valor ${resto < 0 ? 'neg' : ''}`} valor={resto} oculto={oculto} onSave={edita} aria-label="Valor sem banco definido" />}
+              {!oculto ? <button className="x" onClick={apaga} aria-label="Excluir valor sem banco definido">×</button> : <span />}
+            </li>
+          )}
         </ul>
         {resto > 0 && !oculto && (
           <div className="form mover">
